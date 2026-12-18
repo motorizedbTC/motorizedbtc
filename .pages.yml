@@ -1,0 +1,34 @@
+media:
+  input: public/images/cases
+  output: /images/cases
+
+content:
+  - name: cases
+    label: 台中完工實拍案例
+    path: src/content/cases
+    type: collection
+    fields:
+      - name: title
+        label: 案例標題（建議含地區與車款）
+        type: string
+        required: true
+      - name: district
+        label: 服務行政區
+        type: select
+        options:
+          values: ["南區", "大里區", "東區", "北區", "西區", "南屯區", "太平區"]
+      - name: carModel
+        label: 車款年份（例：2023 賓士 W206 C300）
+        type: string
+      - name: batterySpec
+        label: 更換電瓶型號（例：VARTA LN4 80Ah AGM）
+        type: string
+      - name: date
+        label: 施工日期（格式：YYYY-MM-DD）
+        type: date
+      - name: image
+        label: 現場完工實拍照片
+        type: image
+      - name: summary
+        label: 施工與電腦註冊說明
+        type: text
