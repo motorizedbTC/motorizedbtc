@@ -184,6 +184,19 @@ const districts = [
     .map-info h3 { color: var(--primary); font-size: 1.1rem; margin-bottom: 0.35rem; }
     .map-info p { color: var(--text-muted); font-size: 0.9rem; }
     .map-frame iframe { width: 100%; height: 280px; border: 0; display: block; }
+    /* Google 單一地圖區塊樣式 */
+    .map-single-card {
+      background: var(--bg-card);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      overflow: hidden;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .map-info { padding: 1.5rem; }
+    .map-info h3 { color: var(--primary); font-size: 1.2rem; margin-bottom: 0.4rem; }
+    .map-info p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 0.25rem; }
+    .map-frame iframe { width: 100%; height: 340px; border: 0; display: block; }
 </style>
 </head>
 <body>
@@ -229,6 +242,26 @@ const districts = [
           </div>
 
         </div>
+      </div>
+    </section>
+    <!-- 5. 服務據點與 Google 地圖導航 -->
+    <section id="location">
+      <div class="container">
+        <h2 class="sec-title">台中服務據點與出車基地</h2>
+        <p class="sec-sub">支援台中 7 大行政區到府安裝，亦可預約門市現場免費檢測</p>
+        
+        <div class="map-single-card">
+          <div class="map-frame">
+            <!-- 👇 把 Google 地圖複製的「南區店」<iframe> 整段貼在下面，取代這行範例 -->
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3641.560793845868!2d120.66462537688186!3d24.11693627460348!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x34693de055ae2e29%3A0xf8c3c4a5b3225417!2z6Zu755O256e75YuV5bel5L2c56uZLS0o5rG96LuK6Zu755O25pu05o-b5pyN5YuZLeWPsOS4reWNl-WNgOW6lyk!5e0!3m2!1szh-TW!2stw!4v1797746694086!5m2!1szh-TW!2stw" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <div class="map-info">
+            <h3>📍 電瓶移動工作站｜台中南區店</h3>
+            <p>門市地址：台中市南區工學路 10-5 號</p>
+            <p>服務範圍：台中東區、北區、西區、南區、南屯區、太平區、大里區 30 分鐘極速到府安裝</p>
+          </div>
+        </div>
+
       </div>
     </section>
 <main>
