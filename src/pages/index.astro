@@ -1,11 +1,9 @@
 ---
-// 👇 請在這裡修改你的店名、電話與官方 LINE 網址（改完按儲存就會全站同步更新）
 const shopName = "電瓶移動工作站｜台中7區極速救援";
 const phoneDisplay = "0900-000-000";
 const phoneLink = "tel:0900000000";
 const lineLink = "https://lin.ee";
 
-// 自動讀取 src/content/cases/ 裡的所有完工案例，並依日期由新到舊排序
 const caseFiles = import.meta.glob('../content/cases/*.md', { eager: true });
 const cases = Object.values(caseFiles)
   .map((file: any) => file.frontmatter)
@@ -25,136 +23,42 @@ const districts = [
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{shopName}｜30分鐘到府換電瓶・賓士BMW DoIP電腦註冊・支援刷卡</title>
-  <meta name="description" content="台中東區、北區、西區、南區、南屯、太平、大里汽車電瓶到府更換與緊急救援！配備最新歐系DoIP/SFD診斷電腦註冊歸零、不斷電安裝、支援信用卡與LINE Pay。" />
   <style>
-    :root {
-      --bg-dark: #0f172a;
-      --bg-card: #1e293b;
-      --primary: #f59e0b;
-      --primary-hover: #d97706;
-      --line-green: #06c755;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-    }
+    :root { --bg-dark: #0f172a; --bg-card: #1e293b; --primary: #f59e0b; --line-green: #06c755; --text-main: #f8fafc; --text-muted: #94a3b8; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      line-height: 1.6;
-      padding-bottom: 80px;
-    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif; background: var(--bg-dark); color: var(--text-main); line-height: 1.6; padding-bottom: 85px; }
     .container { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
-    
-    /* 頂部導覽列 */
-    header {
-      background: rgba(15, 23, 42, 0.95);
-      border-bottom: 1px solid #334155;
-      padding: 1rem 0;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
+    header { background: rgba(15, 23, 42, 0.95); border-bottom: 1px solid #334155; padding: 1rem 0; position: sticky; top: 0; z-index: 40; }
     .nav-flex { display: flex; justify-content: space-between; align-items: center; }
-    .brand { font-size: 1.2rem; font-weight: 800; color: var(--primary); }
-    .nav-call {
-      background: var(--primary);
-      color: #000;
-      text-decoration: none;
-      font-weight: 700;
-      padding: 0.5rem 1rem;
-      border-radius: 6px;
-      font-size: 0.95rem;
-    }
-
-    /* 首屏 Hero */
-    .hero {
-      padding: 3.5rem 0 3rem;
-      text-align: center;
-      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 75%);
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(245, 158, 11, 0.15);
-      color: var(--primary);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
-    }
-    .hero h1 { font-size: 2.1rem; line-height: 1.3; margin-bottom: 1rem; font-weight: 800; }
-    .hero p { color: var(--text-muted); font-size: 1.05rem; max-width: 680px; margin: 0 auto 2rem; }
+    .brand { font-size: 1.15rem; font-weight: 800; color: var(--primary); }
+    .nav-call { background: var(--primary); color: #000; text-decoration: none; font-weight: 700; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.9rem; }
+    .hero { padding: 3.5rem 0 3rem; text-align: center; background: radial-gradient(circle at top, #1e293b 0%, #0f172a 75%); }
+    .badge { display: inline-block; background: rgba(245, 158, 11, 0.15); color: var(--primary); border: 1px solid rgba(245, 158, 11, 0.4); padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem; }
+    .hero h1 { font-size: 2rem; line-height: 1.3; margin-bottom: 1rem; font-weight: 800; }
+    .hero p { color: var(--text-muted); font-size: 1rem; max-width: 680px; margin: 0 auto 2rem; }
     .cta-group { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem 1.75rem;
-      border-radius: 10px;
-      font-size: 1.1rem;
-      font-weight: 700;
-      text-decoration: none;
-      min-width: 240px;
-      transition: transform 0.15s;
-    }
-    .btn:active { transform: scale(0.98); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 1rem 1.75rem; border-radius: 10px; font-size: 1.05rem; font-weight: 700; text-decoration: none; min-width: 240px; }
     .btn-line { background: var(--line-green); color: #fff; }
     .btn-phone { background: var(--primary); color: #000; }
-
-    /* 區塊共用 */
     section { padding: 3rem 0; border-top: 1px solid #1e293b; }
-    .sec-title { text-align: center; font-size: 1.65rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .sec-title { text-align: center; font-size: 1.6rem; font-weight: 800; margin-bottom: 0.5rem; }
     .sec-sub { text-align: center; color: var(--text-muted); margin-bottom: 2rem; font-size: 0.95rem; }
-
-    /* 7區調度卡片 */
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
-    .card {
-      background: var(--bg-card);
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 1.5rem;
-    }
+    .card { background: var(--bg-card); border: 1px solid #334155; border-radius: 12px; padding: 1.5rem; }
     .card h3 { color: var(--primary); font-size: 1.15rem; margin-bottom: 0.4rem; }
     .card .highlight { font-weight: 700; color: #38bdf8; font-size: 0.95rem; margin-bottom: 0.5rem; }
     .card p { color: var(--text-muted); font-size: 0.9rem; }
-
-    /* Google 單一地圖區塊樣式 */
-    .map-single-card {
-      background: var(--bg-card);
-      border: 1px solid #334155;
-      border-radius: 12px;
-      overflow: hidden;
-      max-width: 860px;
-      margin: 0 auto;
-    }
+    .map-single-card { background: var(--bg-card); border: 1px solid #334155; border-radius: 12px; overflow: hidden; max-width: 860px; margin: 0 auto; }
     .map-info { padding: 1.5rem; }
     .map-info h3 { color: var(--primary); font-size: 1.2rem; margin-bottom: 0.4rem; }
     .map-info p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 0.25rem; }
     .map-frame iframe { width: 100%; height: 340px; border: 0; display: block; }
-
-    /* 技術差異化區塊 */
-    .tech-box {
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      border: 1px solid #38bdf8;
-      border-radius: 14px;
-      padding: 2rem;
-    }
+    .tech-box { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid #38bdf8; border-radius: 14px; padding: 2rem; }
     .tech-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
     .tech-list li strong { display: block; color: #38bdf8; font-size: 1.05rem; margin-bottom: 0.25rem; }
     .tech-list li span { color: var(--text-muted); font-size: 0.92rem; }
-
-    /* 完工實拍案例卡片 */
     .case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
-    .case-card {
-      background: var(--bg-card);
-      border: 1px solid #334155;
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
+    .case-card { background: var(--bg-card); border: 1px solid #334155; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
     .case-card img { width: 100%; height: 210px; object-fit: cover; background: #0f172a; }
     .case-body { padding: 1.25rem; flex: 1; }
     .case-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
@@ -163,108 +67,7 @@ const districts = [
     .case-body h3 { font-size: 1.05rem; margin-bottom: 0.6rem; line-height: 1.4; }
     .case-body p { color: var(--text-muted); font-size: 0.88rem; }
     .case-date { margin-top: 0.8rem; font-size: 0.8rem; color: #64748b; }
-
-    /* 底部固定懸浮列 */
-    .sticky-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #0f172a;
-      border-top: 1px solid #334155;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.75rem;
-      padding: 0.75rem 1rem;
-      z-index: 50;
-    }
-    .sticky-bar a {
-      text-align: center;
-      padding: 0.75rem;
-      border-radius: 8px;
-      font-weight: 800;
-      text-decoration: none;
-      font-size: 1rem;
-    }
+    .sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; border-top: 1px solid #334155; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; padding: 0.75rem 1rem; z-index: 50; }
+    .sticky-bar a { text-align: center; padding: 0.75rem; border-radius: 8px; font-weight: 800; text-decoration: none; font-size: 1rem; }
   </style>
 </head>
-<body>
-
-  <header>
-    <div class="container nav-flex">
-      <div class="brand">⚡ {shopName}</div>
-      <a href={phoneLink} class="nav-call">📞 急救援 {phoneDisplay}</a>
-    </div>
-  </header>
-
-  <main>
-    <!-- 1. 首屏高轉化區 -->
-    <section class="hero" style="border:none;">
-      <div class="container">
-        <div class="badge">台中東・北・西・南・南屯・太平・大里｜夜間救援至 23:00</div>
-        <h1>汽車突然發不動？<br/>台中 7 區 30 分鐘極速到府換電瓶</h1>
-        <p>配備最新歐系 DoIP / SFD 診斷電腦，專精新款賓士 W206、BMW G 世代電瓶註冊歸零｜全程不斷電安裝｜支援信用卡、LINE Pay、Apple Pay</p>
-        <div class="cta-group">
-          <a href={lineLink} target="_blank" class="btn btn-line">💬 LINE 傳車款／舊電瓶秒報價</a>
-          <a href={phoneLink} class="btn btn-phone">📞 立即撥打 {phoneDisplay}</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. 台中 7 大行政區快速調度 -->
-    <section id="districts">
-      <div class="container">
-        <h2 class="sec-title">台中 7 大行政區快速調度網</h2>
-        <p class="sec-sub">南區與大里雙據點出車，透明報價、無隱藏跨區費</p>
-        <div class="grid-4">
-          {districts.map((d) => (
-            <div class="card">
-              <h3>{d.name}</h3>
-              <div class="highlight">⏱ {d.time}</div>
-              <p>{d.desc}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. 服務據點與 Google 地圖導航 -->
-    <section id="location">
-      <div class="container">
-        <h2 class="sec-title">台中服務據點與出車基地</h2>
-        <p class="sec-sub">支援台中 7 大行政區到府安裝，亦可預約門市現場免費檢測</p>
-        <div class="map-single-card">
-          <div class="map-frame">
-            <!-- 👇 請將 Google 地圖「嵌入地圖」複製的 <iframe> 整段貼在下面，取代這行範例 -->
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3641.560793845868!2d120.66462537688186!3d24.11693627460348!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x34693de055ae2e29%3A0xf8c3c4a5b3225417!2z6Zu755O256e75YuV5bel5L2c56uZLS0o5rG96LuK6Zu755O25pu05o-b5pyN5YuZLeWPsOS4reWNl-WNgOW6lyk!5e0!3m2!1szh-TW!2stw!4v1798167789573!5m2!1szh-TW!2stw" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-          </div>
-          <div class="map-info">
-            <h3>📍 電瓶移動工作站｜台中南區店</h3>
-            <p>門市地址：台中市南區工學路 10-5 號</p>
-            <p>服務範圍：台中東區、北區、西區、南區、南屯區、太平區、大里區 30 分鐘極速到府安裝</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. 歐系 DoIP 技術與服務差異化 -->
-    <section id="tech">
-      <div class="container">
-        <div class="tech-box">
-          <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">為什麼新款賓士、BMW、奧迪車主指定我們？</h2>
-          <p style="color: var(--text-muted); font-size: 0.95rem;">一般傳統電池行使用舊款診斷器，遇到 2021 年後新款歐系車無法寫入行車電腦，容易導致新電瓶提早老化或亮故障燈。</p>
-          <ul class="tech-list">
-            <li>
-              <strong>💻 最新 DoIP / SFD 專業診斷註冊</strong>
-              <span>支援賓士 W206/W223 蓄電池更換確認（電荷流量歸零）、BMW G 世代容量序號註冊、VAG 集團 SFD 解鎖。</span>
-            </li>
-            <li>
-              <strong>🔋 全程不斷電＋三合一健康檢測</strong>
-              <span>更換前後免費量測電瓶內阻、啟動馬達與發電機充電電壓，完整保留行車電腦與座椅記憶。</span>
-            </li>
-            <li>
-              <strong>💳 多元支付＋延長夜間急救援</strong>
-              <span>解決半夜沒帶現金的窘境，現場支援刷卡、LINE Pay、Apple Pay，服務延長至晚間 23:00。</span>
-            </li>
-            <li>
-              <strong>🏷️ 國際大廠全新公司貨保固</strong>
