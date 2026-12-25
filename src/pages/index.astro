@@ -71,3 +71,114 @@ const districts = [
     .sticky-bar a { text-align: center; padding: 0.75rem; border-radius: 8px; font-weight: 800; text-decoration: none; font-size: 1rem; }
   </style>
 </head>
+<body>
+  <header>
+    <div class="container nav-flex">
+      <div class="brand">⚡ {shopName}</div>
+      <a href={phoneLink} class="nav-call">📞 急救援 {phoneDisplay}</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="border:none;">
+      <div class="container">
+        <div class="badge">台中東・北・西・南・南屯・太平・大里｜夜間救援至 23:00</div>
+        <h1>汽車突然發不動？<br/>台中 7 區 30 分鐘極速到府換電瓶</h1>
+        <p>配備最新歐系 DoIP / SFD 診斷電腦，專精新款賓士 W206、BMW G 世代電瓶註冊歸零｜全程不斷電安裝｜支援信用卡、LINE Pay、Apple Pay</p>
+        <div class="cta-group">
+          <a href={lineLink} target="_blank" class="btn btn-line">💬 LINE 傳車款／舊電瓶秒報價</a>
+          <a href={phoneLink} class="btn btn-phone">📞 立即撥打 {phoneDisplay}</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="districts">
+      <div class="container">
+        <h2 class="sec-title">台中 7 大行政區快速調度網</h2>
+        <p class="sec-sub">南區與大里雙據點出車，透明報價、無隱藏跨區費</p>
+        <div class="grid-4">
+          {districts.map((d) => (
+            <div class="card">
+              <h3>{d.name}</h3>
+              <div class="highlight">⏱ {d.time}</div>
+              <p>{d.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="location">
+      <div class="container">
+        <h2 class="sec-title">台中服務據點與出車基地</h2>
+        <p class="sec-sub">支援台中 7 大行政區到府安裝，亦可預約門市現場免費檢測</p>
+        <div class="map-single-card">
+          <div class="map-frame">
+            <iframe src="https://google.com" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+          <div class="map-info">
+            <h3>📍 電瓶移動工作站｜台中南區店</h3>
+            <p>門市地址：台中市南區工學路 10-5 號</p>
+            <p>服務範圍：台中東區、北區、西區、南區、南屯區、太平區、大里區 30 分鐘極速到府安裝</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tech">
+      <div class="container">
+        <div class="tech-box">
+          <h2 style="font-size: 1.45rem; margin-bottom: 0.5rem;">為什麼新款賓士、BMW、奧迪車主指定我們？</h2>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">一般傳統電池行使用舊款診斷器，遇到 2021 年後新款歐系車無法寫入行車電腦，容易導致新電瓶提早老化或亮故障燈。</p>
+          <ul class="tech-list">
+            <li>
+              <strong>💻 最新 DoIP / SFD 專業診斷註冊</strong>
+              <span>支援賓士 W206/W223 蓄電池更換確認（電荷流量歸零）、BMW G 世代容量序號註冊、VAG 集團 SFD 解鎖。</span>
+            </li>
+            <li>
+              <strong>🔋 全程不斷電＋三合一健康檢測</strong>
+              <span>更換前後免費量測電瓶內阻、啟動馬達與發電機充電電壓，完整保留行車電腦與座椅記憶。</span>
+            </li>
+            <li>
+              <strong>💳 多元支付＋延長夜間急救援</strong>
+              <span>解決半夜沒帶現金的窘境，現場支援刷卡、LINE Pay、Apple Pay，服務延長至晚間 23:00。</span>
+            </li>
+            <li>
+              <strong>🏷️ 國際大廠全新公司貨保固</strong>
+              <span>經銷 VARTA 華達、AMARON 愛馬龍、YUASA 湯淺、Panasonic 國際牌，現場核對最新製造日期。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases">
+      <div class="container">
+        <h2 class="sec-title">台中各區最新完工實拍紀錄</h2>
+        <p class="sec-sub">每日真實出車案例更新，看得見的專業施工與電腦歸零</p>
+        <div class="case-grid">
+          {cases.map((item: any) => (
+            <article class="case-card">
+              <img src={item.image} alt={item.title} loading="lazy" />
+              <div class="case-body">
+                <div class="case-tags">
+                  <span class="tag tag-blue">📍 {item.district}</span>
+                  <span class="tag">🔋 {item.batterySpec}</span>
+                </div>
+                <h3>{item.title}</h3>
+                <p>{item.summary}</p>
+                <div class="case-date">施工日期：{item.date}</div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-bar">
+    <a href={lineLink} target="_blank" style="background: var(--line-green); color: #fff;">💬 LINE 線上報價</a>
+    <a href={phoneLink} style="background: var(--primary); color: #000;">📞 緊急來電叫修</a>
+  </div>
+</body>
+</html>
