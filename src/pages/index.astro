@@ -23,78 +23,78 @@ const districts = [
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{shopName}｜30分鐘到府換電瓶・賓士BMW DoIP電腦註冊・支援刷卡</title>
-                        <style>
+                          <style>
     :root {
-      --deep-teal: #073A4B;       /* 圖片最深色：深海午夜藍（網頁主底色） */
-      --card-teal: #0B4B60;       /* 深海藍卡片底色 */
-      --ocean-blue: #108AB1;      /* 圖片藍色：科技蔚藍（邊框與漸層） */
-      --mint-green: #06D7A0;      /* 圖片綠色：翡翠薄荷綠（LINE 按鈕與標籤） */
-      --sun-yellow: #FFD167;      /* 圖片黃色：陽光亮金黃（主強調標題與時間） */
-      --coral-orange: #F78C6A;    /* 圖片橘色：暖珊瑚橘（次要點綴） */
-      --crimson-pink: #F04770;    /* 圖片桃紅：熱情洋紅粉（緊急救援主按鈕） */
-      --pure-white: #FFFFFF;      /* 極致純白主文字 */
-      --text-soft: #D9EDF2;       /* 柔和冰藍白副標 */
+      --midnight-navy: #0B1F3B;    /* 圖片最深色：極致午夜海軍藍（網頁主底色） */
+      --royal-blue: #1B3763;       /* 圖片第二色：皇家深海藍（立體卡片底色） */
+      --twilight-indigo: #48527E;  /* 圖片第三色：暮光靛紫藍（邊框與漸層） */
+      --mist-violet: #7C6D8C;      /* 圖片第四色：迷霧丁香紫（標籤底色） */
+      --dusty-rose: #B18CA0;       /* 圖片第五色：煙燻玫瑰紫（次要強調） */
+      --coral-blush: #F1A7A9;      /* 圖片第六色：暖珊瑚柔粉（主按鈕與焦點） */
+      --dawn-cream: #FFDDDA;       /* 圖片最淺色：晨曦柔粉白（高對比主文字） */
+      --pure-white: #FFFFFF;       /* 極致純白 */
+      --line-green: #00B900;       /* 標準 LINE 綠 */
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif; background: var(--deep-teal); color: var(--pure-white); line-height: 1.65; padding-bottom: 85px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif; background: var(--midnight-navy); color: var(--pure-white); line-height: 1.65; padding-bottom: 85px; }
     .container { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
     
-    /* 頂部深海藍＋陽光金黃高對比導覽列 */
-    header { background: rgba(7, 58, 75, 0.96); backdrop-filter: blur(8px); border-bottom: 2px solid var(--sun-yellow); padding: 1rem 0; position: sticky; top: 0; z-index: 40; }
+    /* 頂部午夜海軍藍＋暖珊瑚柔粉高對比導覽列 */
+    header { background: rgba(11, 31, 59, 0.96); backdrop-filter: blur(8px); border-bottom: 2px solid var(--twilight-indigo); padding: 1rem 0; position: sticky; top: 0; z-index: 40; }
     .nav-flex { display: flex; justify-content: space-between; align-items: center; }
-    .brand { font-size: 1.2rem; font-weight: 900; color: var(--sun-yellow); letter-spacing: 0.02em; }
-    .nav-call { background: var(--crimson-pink); color: var(--pure-white); text-decoration: none; font-weight: 800; padding: 0.55rem 1.2rem; border-radius: 50px; font-size: 0.92rem; box-shadow: 0 2px 10px rgba(240, 71, 112, 0.4); }
+    .brand { font-size: 1.2rem; font-weight: 900; color: var(--dawn-cream); letter-spacing: 0.03em; }
+    .nav-call { background: var(--coral-blush); color: var(--midnight-navy); text-decoration: none; font-weight: 900; padding: 0.55rem 1.2rem; border-radius: 50px; font-size: 0.92rem; box-shadow: 0 2px 10px rgba(241, 167, 169, 0.35); }
     
-    /* 首屏 Hero：深海藍到科技蔚藍漸層＋亮金焦點 */
-    .hero { padding: 4rem 0 3.5rem; text-align: center; background: radial-gradient(circle at 50% 0%, #108AB1 0%, #073A4B 72%); border-bottom: 3px solid var(--mint-green); }
-    .badge { display: inline-block; background: rgba(255, 209, 103, 0.18); color: var(--sun-yellow); border: 1px solid var(--sun-yellow); padding: 0.4rem 1.15rem; border-radius: 50px; font-size: 0.86rem; font-weight: 800; margin-bottom: 1.2rem; }
-    .hero h1 { font-size: 2.2rem; line-height: 1.3; margin-bottom: 1rem; font-weight: 900; color: var(--pure-white); text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
-    .hero p { color: var(--text-soft); font-size: 1.05rem; max-width: 680px; margin: 0 auto 2.2rem; }
+    /* 首屏 Hero：午夜海軍藍到暮光靛紫漸層＋暖珊瑚粉焦點 */
+    .hero { padding: 4rem 0 3.5rem; text-align: center; background: radial-gradient(circle at 50% 0%, #48527E 0%, #1B3763 45%, #0B1F3B 85%); border-bottom: 3px solid var(--dusty-rose); }
+    .badge { display: inline-block; background: rgba(241, 167, 169, 0.16); color: var(--coral-blush); border: 1px solid var(--coral-blush); padding: 0.4rem 1.15rem; border-radius: 50px; font-size: 0.86rem; font-weight: 800; margin-bottom: 1.2rem; }
+    .hero h1 { font-size: 2.2rem; line-height: 1.3; margin-bottom: 1rem; font-weight: 900; color: var(--pure-white); text-shadow: 0 2px 10px rgba(11, 31, 59, 0.4); }
+    .hero p { color: var(--dawn-cream); font-size: 1.05rem; max-width: 680px; margin: 0 auto 2.2rem; opacity: 0.92; }
     .cta-group { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 1.05rem 1.9rem; border-radius: 50px; font-size: 1.08rem; font-weight: 900; text-decoration: none; min-width: 245px; }
-    .btn-line { background: var(--mint-green); color: var(--deep-teal); box-shadow: 0 4px 18px rgba(6, 215, 160, 0.38); }
-    .btn-phone { background: var(--crimson-pink); color: var(--pure-white); box-shadow: 0 4px 18px rgba(240, 71, 112, 0.42); }
+    .btn-line { background: var(--line-green); color: var(--pure-white); box-shadow: 0 4px 18px rgba(0, 185, 0, 0.3); }
+    .btn-phone { background: var(--coral-blush); color: var(--midnight-navy); box-shadow: 0 4px 18px rgba(241, 167, 169, 0.4); }
     
-    /* 區塊與深海藍立體卡片 */
-    section { padding: 3.5rem 0; border-top: 1px solid rgba(16, 138, 177, 0.35); }
+    /* 區塊與皇家深海藍立體卡片 */
+    section { padding: 3.5rem 0; border-top: 1px solid rgba(72, 82, 126, 0.4); }
     .sec-title { text-align: center; font-size: 1.7rem; font-weight: 900; margin-bottom: 0.5rem; color: var(--pure-white); }
-    .sec-sub { text-align: center; color: var(--text-soft); margin-bottom: 2.2rem; font-size: 0.96rem; }
+    .sec-sub { text-align: center; color: var(--dawn-cream); margin-bottom: 2.2rem; font-size: 0.96rem; opacity: 0.85; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.1rem; }
-    .card { background: var(--card-teal); border: 1px solid var(--ocean-blue); border-top: 4px solid var(--sun-yellow); border-radius: 12px; padding: 1.6rem; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2); }
+    .card { background: var(--royal-blue); border: 1px solid var(--twilight-indigo); border-top: 4px solid var(--coral-blush); border-radius: 12px; padding: 1.6rem; box-shadow: 0 6px 20px rgba(5, 15, 30, 0.35); }
     .card h3 { color: var(--pure-white); font-size: 1.18rem; margin-bottom: 0.45rem; font-weight: 900; }
-    .card .highlight { font-weight: 800; color: var(--deep-teal); background: var(--sun-yellow); display: inline-block; padding: 0.18rem 0.65rem; border-radius: 4px; font-size: 0.92rem; margin-bottom: 0.6rem; }
-    .card p { color: var(--text-soft); font-size: 0.92rem; }
+    .card .highlight { font-weight: 800; color: var(--midnight-navy); background: var(--coral-blush); display: inline-block; padding: 0.18rem 0.65rem; border-radius: 4px; font-size: 0.92rem; margin-bottom: 0.6rem; }
+    .card p { color: var(--dawn-cream); font-size: 0.92rem; opacity: 0.9; }
     
     /* Google 單一地圖區塊 */
-    .map-single-card { background: var(--card-teal); border: 2px solid var(--mint-green); border-radius: 14px; overflow: hidden; max-width: 860px; margin: 0 auto; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35); }
-    .map-info { padding: 1.6rem; background: var(--card-teal); border-top: 3px solid var(--coral-orange); }
-    .map-info h3 { color: var(--sun-yellow); font-size: 1.22rem; margin-bottom: 0.4rem; font-weight: 900; }
-    .map-info p { color: var(--text-soft); font-size: 0.95rem; margin-bottom: 0.25rem; }
+    .map-single-card { background: var(--royal-blue); border: 2px solid var(--dusty-rose); border-radius: 14px; overflow: hidden; max-width: 860px; margin: 0 auto; box-shadow: 0 10px 28px rgba(5, 15, 30, 0.45); }
+    .map-info { padding: 1.6rem; background: var(--royal-blue); border-top: 3px solid var(--coral-blush); }
+    .map-info h3 { color: var(--coral-blush); font-size: 1.22rem; margin-bottom: 0.4rem; font-weight: 900; }
+    .map-info p { color: var(--dawn-cream); font-size: 0.95rem; margin-bottom: 0.25rem; }
     .map-frame iframe { width: 100%; height: 340px; border: 0; display: block; }
     
-    /* 技術差異化區塊：科技蔚藍漸層框＋暖珊瑚橘點綴 */
-    .tech-box { background: linear-gradient(135deg, #0D5C75 0%, #073A4B 100%); border-radius: 16px; padding: 2.25rem; color: var(--pure-white); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3); border: 2px solid var(--ocean-blue); }
-    .tech-box h2 { color: var(--sun-yellow); font-weight: 900; }
-    .tech-box > p { color: var(--text-soft) !important; }
+    /* 技術差異化區塊：深海藍到丁香紫漸層框＋暖珊瑚粉重點 */
+    .tech-box { background: linear-gradient(135deg, #1B3763 0%, #48527E 100%); border-radius: 16px; padding: 2.25rem; color: var(--pure-white); box-shadow: 0 10px 28px rgba(5, 15, 30, 0.4); border: 1px solid var(--dusty-rose); }
+    .tech-box h2 { color: var(--dawn-cream); font-weight: 900; }
+    .tech-box > p { color: var(--dawn-cream) !important; opacity: 0.9; }
     .tech-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
-    .tech-list li { background: var(--deep-teal); padding: 1.25rem; border-radius: 10px; border-left: 5px solid var(--coral-orange); border-top: 1px solid rgba(16, 138, 177, 0.4); border-right: 1px solid rgba(16, 138, 177, 0.4); border-bottom: 1px solid rgba(16, 138, 177, 0.4); }
-    .tech-list li strong { display: block; color: var(--mint-green); font-size: 1.06rem; margin-bottom: 0.3rem; font-weight: 900; }
-    .tech-list li span { color: var(--text-soft); font-size: 0.92rem; }
+    .tech-list li { background: var(--midnight-navy); padding: 1.25rem; border-radius: 10px; border-left: 5px solid var(--coral-blush); border-top: 1px solid var(--twilight-indigo); border-right: 1px solid var(--twilight-indigo); border-bottom: 1px solid var(--twilight-indigo); }
+    .tech-list li strong { display: block; color: var(--coral-blush); font-size: 1.06rem; margin-bottom: 0.3rem; font-weight: 900; }
+    .tech-list li span { color: var(--dawn-cream); font-size: 0.92rem; opacity: 0.88; }
     
     /* 完工實拍案例卡片 */
     .case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
-    .case-card { background: var(--card-teal); border: 1px solid var(--ocean-blue); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); }
-    .case-card img { width: 100%; height: 215px; object-fit: cover; background: #052936; }
+    .case-card { background: var(--royal-blue); border: 1px solid var(--twilight-indigo); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 6px 18px rgba(5, 15, 30, 0.35); }
+    .case-card img { width: 100%; height: 215px; object-fit: cover; background: var(--midnight-navy); }
     .case-body { padding: 1.35rem; flex: 1; }
     .case-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.7rem; }
-    .tag { background: var(--deep-teal); color: var(--sun-yellow); font-size: 0.78rem; padding: 0.25rem 0.65rem; border-radius: 4px; font-weight: 800; border: 1px solid var(--ocean-blue); }
-    .tag-blue { background: var(--coral-orange); color: var(--deep-teal); border: none; }
+    .tag { background: var(--mist-violet); color: var(--pure-white); font-size: 0.78rem; padding: 0.25rem 0.65rem; border-radius: 4px; font-weight: 700; }
+    .tag-blue { background: var(--coral-blush); color: var(--midnight-navy); font-weight: 800; }
     .case-body h3 { font-size: 1.08rem; margin-bottom: 0.65rem; line-height: 1.45; color: var(--pure-white); font-weight: 900; }
-    .case-body p { color: var(--text-soft); font-size: 0.9rem; }
-    .case-date { margin-top: 0.9rem; font-size: 0.8rem; color: #90C2D0; font-weight: 600; }
+    .case-body p { color: var(--dawn-cream); font-size: 0.9rem; opacity: 0.9; }
+    .case-date { margin-top: 0.9rem; font-size: 0.8rem; color: var(--dusty-rose); font-weight: 600; }
     
-    /* 底部固定懸浮列：深海藍底＋翡翠薄荷綠＆熱情洋紅雙膠囊按鈕 */
-    .sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #052936; border-top: 2px solid var(--sun-yellow); display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; padding: 0.75rem 1rem; z-index: 50; }
+    /* 底部固定懸浮列：午夜海軍藍底＋暖珊瑚柔粉＆LINE綠雙膠囊按鈕 */
+    .sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #08172C; border-top: 2px solid var(--dusty-rose); display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; padding: 0.75rem 1rem; z-index: 50; }
     .sticky-bar a { text-align: center; padding: 0.8rem; border-radius: 50px; font-weight: 900; text-decoration: none; font-size: 1rem; }
   </style>
 
